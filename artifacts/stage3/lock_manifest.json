@@ -1,0 +1,308 @@
+{
+  "experiment_id": "4036b596a7d32fdf413af32224c3b05bfd7fd6532968accbb4f9480764ab3044",
+  "locked_utc": "2026-11-30T20:55:08.757680+00:00",
+  "protocol": {
+    "version": "stage3-v1",
+    "winner": "TCN (untuned) [Stage 3 HPO]",
+    "preprocessing": {
+      "features": [
+        "C6H6(GT)",
+        "PT08.S1(CO)",
+        "PT08.S2(NMHC)",
+        "PT08.S5(O3)",
+        "T",
+        "RH",
+        "AH"
+      ],
+      "target": "C6H6(GT)",
+      "target_idx": 0,
+      "lookback": 72,
+      "horizon": 6,
+      "stride": 1,
+      "scaler_mean": [
+        10.501389383683648,
+        1091.2907018168864,
+        958.7691485571785,
+        980.4916280726754,
+        23.098379052369076,
+        45.24064837905237,
+        1.2043034378339865
+      ],
+      "scaler_scale": [
+        7.290583855971759,
+        210.17521554197228,
+        256.9373303704481,
+        357.33846405853177,
+        7.288758849511348,
+        16.596744179404308,
+        0.3443892287057341
+      ],
+      "training_medians": {
+        "C6H6(GT)": 8.8,
+        "PT08.S1(CO)": 1057.0,
+        "PT08.S2(NMHC)": 932.5,
+        "PT08.S5(O3)": 926.0,
+        "T": 22.4,
+        "RH": 45.95,
+        "AH": 1.1665
+      },
+      "imputation": "within-split forward fill, then training median",
+      "split_sizes": [
+        5614,
+        1871,
+        1872
+      ],
+      "test_first": "2005-01-16 15:00:00",
+      "test_last": "2005-04-04 14:00:00"
+    },
+    "data_sha256": "13277ae5d8581e80b7be09d47c7d3d06fe9b8e957078f2cf6e859f955e62f996",
+    "development_hash": "58edcbe0a1e72fe84fce4f7d1b7f507ef494c0c10aee6f941467e5115035432b",
+    "test_input_hash": "5074f9482304ece2c4ac84c3604402aac6b3be7b59f701564e69073dafe11ff1",
+    "candidates": {
+      "MLP (untuned)": {
+        "spec": {
+          "class": "TimeSeriesMLP",
+          "kwargs": {}
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "0991759f36556ed966c36db5dd16a6aadd4768b69937c484eb0b04a2812468f4"
+      },
+      "1D CNN": {
+        "spec": {
+          "class": "TimeSeriesCNN",
+          "kwargs": {}
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "082c4a1d2e927956cfdc019a351b9173917625caac5b267a8823c44f15fa5367"
+      },
+      "MLP (grid-search selected)": {
+        "spec": {
+          "class": "GridSearchMLP",
+          "kwargs": {
+            "hidden_sizes": [
+              128,
+              64
+            ],
+            "dropout": 0.2
+          }
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "0991759f36556ed966c36db5dd16a6aadd4768b69937c484eb0b04a2812468f4"
+      },
+      "RNN (untuned)": {
+        "spec": {
+          "class": "RecurrentForecaster",
+          "kwargs": {
+            "cell": "RNN",
+            "hidden_size": 64,
+            "dropout": 0.1
+          }
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "861c766dc8596028ff896b788b909a78d856927940471efbe1700710d226feaf"
+      },
+      "LSTM (untuned)": {
+        "spec": {
+          "class": "RecurrentForecaster",
+          "kwargs": {
+            "cell": "LSTM",
+            "hidden_size": 64,
+            "dropout": 0.1
+          }
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "1e20231611b74746ff301e87d77011f09ebf6686efb0a7e6017d73bda440d58e"
+      },
+      "GRU (untuned)": {
+        "spec": {
+          "class": "RecurrentForecaster",
+          "kwargs": {
+            "cell": "GRU",
+            "hidden_size": 64,
+            "dropout": 0.1
+          }
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "10d97be85106a0bf3bc4bfa6721bf7534ebf20a11362b2a1c7e7f4131ad98fdf"
+      },
+      "TCN (untuned)": {
+        "spec": {
+          "class": "TCNForecaster",
+          "kwargs": {
+            "hidden_size": 64,
+            "dropout": 0.1
+          }
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "55eadee83925bb0fbb89c79d45fc0dc0a417435961c284fa7b4705729d4d4a5e"
+      },
+      "TCN (HPO-tuned)": {
+        "spec": {
+          "class": "TCNForecaster",
+          "kwargs": {
+            "hidden_size": 64,
+            "dropout": 0.3
+          }
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "84c4da5a355a2ad21e2f33e355055d0b4e749d6af206066f2553d428a1c792b8"
+      },
+      "Transformer": {
+        "spec": {
+          "class": "TransformerForecaster",
+          "kwargs": {
+            "d_model": 64,
+            "nhead": 4,
+            "num_layers": 2,
+            "dropout": 0.1
+          }
+        },
+        "config": {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "batch": 64,
+          "seed": 42
+        },
+        "state_hash": "8c5ea35bf9cf74a1a2abe8bfb5e3db14c7fd162d9ad71d21c3a39d3048ab56e2"
+      },
+      "Persistence": {
+        "spec": null,
+        "config": {
+          "rule": "Persistence"
+        },
+        "state_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "Daily seasonal naive (24h)": {
+        "spec": null,
+        "config": {
+          "rule": "Daily seasonal naive (24h)"
+        },
+        "state_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "6-hour pattern naive": {
+        "spec": null,
+        "config": {
+          "rule": "6-hour pattern naive"
+        },
+        "state_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "TCN (untuned) [Stage 3 HPO]": {
+        "spec": {
+          "class": "TCNForecaster",
+          "kwargs": {
+            "hidden_size": 64,
+            "dropout": 0.1
+          }
+        },
+        "config": {
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "batch": 32,
+          "seed": 42
+        },
+        "state_hash": "a43722488522e0c2fa49e89775d66ed1c22fedb85367b704a8e970f073f8611d"
+      }
+    },
+    "selection_rule": "validation RMSE; within 0.5% fewer parameters, RMSE, name",
+    "band_radius": [
+      5.306671557730784,
+      6.729539673721419,
+      7.783151241931147,
+      7.785215068315628,
+      8.637207569036715,
+      8.599532659762605
+    ],
+    "alpha": 0.1,
+    "high_threshold": 20.6,
+    "rapid_threshold": 6.9,
+    "seed": 42,
+    "max_epochs": 15,
+    "patience": 4,
+    "grad_clip": 1.0,
+    "hpo_grid": [
+      [
+        0.0003,
+        0.0,
+        32
+      ],
+      [
+        0.0003,
+        0.0,
+        64
+      ],
+      [
+        0.0003,
+        0.0001,
+        32
+      ],
+      [
+        0.0003,
+        0.0001,
+        64
+      ],
+      [
+        0.001,
+        0.0,
+        32
+      ],
+      [
+        0.001,
+        0.0,
+        64
+      ],
+      [
+        0.001,
+        0.0001,
+        32
+      ],
+      [
+        0.001,
+        0.0001,
+        64
+      ]
+    ],
+    "hpo_family": "TCN (untuned)",
+    "chosen_trial": 1,
+    "git_commit_at_run": "69998703d5e18bc94b71ca493795fe3ff13d9705"
+  }
+}

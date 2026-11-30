@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-11-30T20:55:15.143701+00:00",
+  "python": "3.13.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.2.4",
+    "pandas": "2.2.3",
+    "torch": "2.14.1",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.1",
+    "seaborn": "0.13.2",
+    "ipykernel": "7.4.0"
+  },
+  "cuda_available": false,
+  "cuda_runtime": null,
+  "device_name": "CPU",
+  "git_commit_at_execution": "69998703d5e18bc94b71ca493795fe3ff13d9705",
+  "git_working_tree_dirty": true,
+  "locked_experiment_id": "4036b596a7d32fdf413af32224c3b05bfd7fd6532968accbb4f9480764ab3044"
+}
