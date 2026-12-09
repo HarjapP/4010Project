@@ -1,0 +1,12 @@
+# AISE 4010 Group 08 - dependencies for AISE4010_Project_Group08.ipynb
+# Developed/executed with Python 3.13.1 (CPU only).
+numpy==2.2.4
+pandas==2.2.3
+scikit-learn>=1.5,<2
+torch>=2.4,<3
+matplotlib>=3.9,<4
+seaborn>=0.13,<0.14
+ipython>=8
+ipykernel>=6.29
+jupyterlab>=4
+nbconvert>=7
