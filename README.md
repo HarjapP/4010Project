@@ -73,8 +73,8 @@ Repository URL: https://github.com/HarjapP/4010Project
 Haneen Altahan -- 251376108
 Ghena Ellaw -- 251279687
 Harjap Panaich -- 251375990
-Sarah Nahshal --
+Sarah Nahshal -- 251248608
 
 ## Notes
 
-The optional Jetson edge-deployment work is in a separate notebook and is not part of the graded Stage 3 evidence (file name is jetson_deployment.ipynb).
+The optional Jetson edge-deployment work is in a separate notebook, `jetson_deployment.ipynb`.
