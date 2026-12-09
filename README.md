@@ -64,7 +64,7 @@ Locked finalist (TCN, selected on validation only): test RMSE 3.95 / MAE 2.92, a
 
 ## Final commit
 
-Final submission commit hash: Needs to be done
+Final submission commit hash: 559990f701245fd312ac2a5fecad06030e09dd92
 
 Repository URL: https://github.com/HarjapP/4010Project
 
